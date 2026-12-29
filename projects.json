@@ -8,7 +8,7 @@
       "tags": "PC / DEMO",
       "desc": "A short game description.",
       "descFa": "توضیح کوتاه بازی.",
-      "image": "GloomBox_ Foggy City Sentinel.png",
+      "image": "assets/GloomBox_ Foggy City Sentinel.png",
       "published": true,
       "downloads": [
         { "label": "دانلود نسخه ویندوز", "url": "https://github.com/USERNAME/REPOSITORY/releases/download/v1.0.0/MyGame.zip" }
