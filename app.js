@@ -78,8 +78,8 @@ async function start() {
 start();
 
 
-// Blender gallery: automatically lists supported image files in the public GitHub folder.
-const GALLERY_API = "https://api.github.com/repos/javad-evil090/javad-portfolio/contents/assets/blender-renders?ref=main";
+// 3D Renders gallery: automatically lists supported image files in the public GitHub folder.
+const GALLERY_API = "https://api.github.com/repos/javad-evil090/javad-portfolio/contents/assets/3d-renders?ref=main";
 const gallery = document.getElementById("blenderGallery");
 const galleryStatus = document.getElementById("renderStatus");
 const lightbox = document.getElementById("renderLightbox");
@@ -112,10 +112,11 @@ async function loadBlenderRenders() {
     const images = files.filter((file) => file.type === "file" && imageExtensions.test(file.name))
       .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     if (!images.length) {
-      galleryStatus.textContent = "هنوز رندری اضافه نشده؛ عکس‌ها را داخل پوشه assets/blender-renders آپلود کن.";
+      galleryStatus.hidden = true;
       return;
     }
-    galleryStatus.textContent = `${images.length} رندر Blender`;
+    galleryStatus.textContent = `${images.length} 3D renders`;
+    galleryStatus.hidden = false;
     gallery.innerHTML = images.map((file, index) => {
       const safeName = file.name.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
       const src = file.download_url;
@@ -125,8 +126,8 @@ async function loadBlenderRenders() {
       card.addEventListener("click", () => openRender(images[index].download_url, images[index].name));
     });
   } catch (error) {
-    galleryStatus.textContent = "گالری بارگذاری نشد. پوشه assets/blender-renders را در مخزن بررسی کن.";
-    console.warn("Blender gallery load failed:", error);
+    galleryStatus.hidden = true;
+    console.warn("3D renders gallery load failed:", error);
   }
 }
 loadBlenderRenders();
