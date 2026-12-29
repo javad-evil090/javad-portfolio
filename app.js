@@ -32,14 +32,34 @@ function sampleCards() {
 }
 
 function render() {
-  const data = items.filter((p) => p.published !== false && (filter === "all" || p.category === filter));
   const box = $("#projects");
+  const empty = $("#empty");
+  const renderBlock = $("#3d-renders");
+  const videoBlock = $("#videos");
+
+  // Each filter displays only its matching portfolio section.
+  const showProjects = filter === "all" || ["Game", "Code", "Other"].includes(filter);
+  const showRenders = filter === "all" || filter === "3D Art";
+  const showVideos = filter === "all" || filter === "Videos";
+
+  box.hidden = !showProjects;
+  empty.hidden = true;
+  renderBlock.hidden = !showRenders;
+  if (videoBlock) videoBlock.hidden = !showVideos;
+
+  if (!showProjects) return;
+
+  const data = items.filter((p) =>
+    p.published !== false &&
+    (filter === "all" || p.category === filter)
+  );
+
   if (!data.length) {
-    $("#empty").hidden = true;
+    empty.hidden = filter !== "Code" && filter !== "Other";
     box.innerHTML = sampleCards();
     return;
   }
-  $("#empty").hidden = false;
+
   box.innerHTML = data.map((p) => {
     const image = p.image
       ? `<img class="live-img" src="${esc(p.image)}" alt="${esc(p.title || "JAVAD project")}" loading="lazy">`
@@ -131,3 +151,67 @@ async function loadBlenderRenders() {
   }
 }
 loadBlenderRenders();
+
+
+// Video showcase: automatically lists MP4 and WebM files from the public GitHub folder.
+const VIDEO_API = "https://api.github.com/repos/javad-evil090/javad-portfolio/contents/assets/videos?ref=main";
+const videoGallery = document.getElementById("videoGallery");
+const videoStatus = document.getElementById("videoStatus");
+const videoLightbox = document.getElementById("videoLightbox");
+const lightboxVideo = document.getElementById("lightboxVideo");
+const videoCaption = document.getElementById("videoCaption");
+const videoExtensions = /\.(mp4|webm|ogv)$/i;
+
+function openPortfolioVideo(src, name) {
+  lightboxVideo.src = src;
+  videoCaption.textContent = name;
+  videoLightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+  lightboxVideo.play().catch(() => {});
+}
+function closePortfolioVideo() {
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute("src");
+  lightboxVideo.load();
+  videoLightbox.hidden = true;
+  document.body.style.overflow = "";
+}
+document.getElementById("videoClose")?.addEventListener("click", closePortfolioVideo);
+videoLightbox?.addEventListener("click", (event) => {
+  if (event.target === videoLightbox) closePortfolioVideo();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && videoLightbox && !videoLightbox.hidden) closePortfolioVideo();
+});
+
+async function loadPortfolioVideos() {
+  if (!videoGallery || !videoStatus) return;
+  try {
+    const response = await fetch(VIDEO_API, { headers: { "Accept": "application/vnd.github+json" } });
+    if (!response.ok) throw new Error("GitHub videos folder unavailable");
+    const files = await response.json();
+    const videos = files
+      .filter((file) => file.type === "file" && videoExtensions.test(file.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    if (!videos.length) {
+      videoStatus.hidden = true;
+      return;
+    }
+    videoStatus.textContent = `${videos.length} videos`;
+    videoStatus.hidden = false;
+    videoGallery.innerHTML = videos.map((file, index) => {
+      const safeName = esc(file.name);
+      return `<button class="video-card" type="button" data-video-index="${index}" aria-label="پخش ${safeName}">
+        <span class="video-thumb"><span class="video-play">▶</span><span class="video-format">${file.name.split(".").pop().toUpperCase()}</span></span>
+        <span class="video-name">${safeName}</span>
+      </button>`;
+    }).join("");
+    videoGallery.querySelectorAll(".video-card").forEach((card, index) => {
+      card.addEventListener("click", () => openPortfolioVideo(videos[index].download_url, videos[index].name));
+    });
+  } catch (error) {
+    videoStatus.hidden = true;
+    console.warn("Video showcase could not be loaded:", error);
+  }
+}
+loadPortfolioVideos();
