@@ -27,9 +27,8 @@ function esc(value = "") {
 }
 
 function sampleCards() {
-  return `<article class="project sample"><div class="visual sample1"><small>FEATURED / 001</small><strong>CREATE<span>.</span></strong><em>YOUR NEXT WORLD STARTS HERE</em></div><div class="pinfo"><div><label>YOUR NEXT RELEASE</label><h3>پروژه بعدی تو</h3></div><b>↗</b></div><p>اولین بازی یا نمونه‌کارت را با افزودن اطلاعات در فایل projects.json منتشر کن.</p></article>
-  <article class="project sample"><div class="visual sample2"><small>STUDY / 002</small><div class="sphere"></div><em>FORM · LIGHT · MOTION</em></div><div class="pinfo"><div><label>3D / CGI</label><h3>Visual Experiments</h3></div><b>↗</b></div><p>مدل‌سازی، رندر و تجربه‌های بصری.</p></article>
-  <article class="project sample"><div class="visual sample3"><small>DEV / 003</small><code>if (idea) {<br>&nbsp; build();<br>&nbsp; iterate();<br>}</code><em>IDEA → PROTOTYPE → PLAY</em></div><div class="pinfo"><div><label>DEVELOPMENT</label><h3>Code & Systems</h3></div><b>↗</b></div><p>سیستم‌های گیم‌پلی، ابزارها و آزمایش‌ها.</p></article>`;
+  // No placeholder cards: keep the portfolio clean until real projects are published.
+  return "";
 }
 
 function render() {
@@ -77,3 +76,57 @@ async function start() {
   render();
 }
 start();
+
+
+// Blender gallery: automatically lists supported image files in the public GitHub folder.
+const GALLERY_API = "https://api.github.com/repos/javad-evil090/javad-portfolio/contents/assets/blender-renders?ref=main";
+const gallery = document.getElementById("blenderGallery");
+const galleryStatus = document.getElementById("renderStatus");
+const lightbox = document.getElementById("renderLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const imageExtensions = /\.(jpe?g|png|webp|gif|avif)$/i;
+
+function openRender(src, name) {
+  lightboxImage.src = src;
+  lightboxImage.alt = name;
+  lightboxCaption.textContent = name;
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeRender() {
+  lightbox.hidden = true;
+  lightboxImage.removeAttribute("src");
+  document.body.style.overflow = "";
+}
+document.getElementById("renderClose")?.addEventListener("click", closeRender);
+lightbox?.addEventListener("click", (event) => { if (event.target === lightbox) closeRender(); });
+document.addEventListener("keydown", (event) => { if (event.key === "Escape" && lightbox && !lightbox.hidden) closeRender(); });
+
+async function loadBlenderRenders() {
+  if (!gallery || !galleryStatus) return;
+  try {
+    const response = await fetch(GALLERY_API, { headers: { "Accept": "application/vnd.github+json" } });
+    if (!response.ok) throw new Error("GitHub folder unavailable");
+    const files = await response.json();
+    const images = files.filter((file) => file.type === "file" && imageExtensions.test(file.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    if (!images.length) {
+      galleryStatus.textContent = "هنوز رندری اضافه نشده؛ عکس‌ها را داخل پوشه assets/blender-renders آپلود کن.";
+      return;
+    }
+    galleryStatus.textContent = `${images.length} رندر Blender`;
+    gallery.innerHTML = images.map((file, index) => {
+      const safeName = file.name.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const src = file.download_url;
+      return `<button class="render-card" type="button" data-render-index="${index}" aria-label="نمایش ${safeName}"><img src="${src}" alt="${safeName}" loading="lazy"><span>${safeName}</span></button>`;
+    }).join("");
+    gallery.querySelectorAll(".render-card").forEach((card, index) => {
+      card.addEventListener("click", () => openRender(images[index].download_url, images[index].name));
+    });
+  } catch (error) {
+    galleryStatus.textContent = "گالری بارگذاری نشد. پوشه assets/blender-renders را در مخزن بررسی کن.";
+    console.warn("Blender gallery load failed:", error);
+  }
+}
+loadBlenderRenders();
