@@ -1,12 +1,17 @@
+
 {
-  "title": "Gloombox",
-  "titleFa": "گلوم‌باکس",
-  "category": "Game",
-  "version": "Demo",
-  "tags": "PC / DEMO",
-  "desc": "Explore the world of Gloombox.",
-  "descFa": "نسخه دمو بازی Gloombox.",
-  "image": "GloomBox_ Foggy City Sentinel.png",
-  "published": true,
-  "downloads": []
+  "projects": [
+    {
+      "title": "Gloombox",
+      "titleFa": "گلوم‌باکس",
+      "category": "Game",
+      "version": "Demo",
+      "tags": "PC / DEMO",
+      "desc": "Explore the world of Gloombox.",
+      "descFa": "نسخه دمو بازی Gloombox.",
+      "image": "GloomBox_ Foggy City Sentinel.png",
+      "published": true,
+      "downloads": []
+    }
+  ]
 }
