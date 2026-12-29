@@ -32,22 +32,24 @@ function sampleCards() {
 }
 
 function render() {
-  const box = $("#projects");
-  const empty = $("#empty");
-  const renderBlock = $("#3d-renders");
-  const videoBlock = $("#videos");
+  const box = document.getElementById("projects");
+  const empty = document.getElementById("empty");
+  // IDs beginning with a number must be accessed with getElementById,
+  // not a CSS selector such as #3d-renders.
+  const renderBlock = document.getElementById("3d-renders");
+  const videoBlock = document.getElementById("videos");
 
-  // Each filter displays only its matching portfolio section.
-  const showProjects = filter === "all" || ["Game", "Code", "Other"].includes(filter);
+  // Each filter shows only its own section. "all" shows everything.
+  const showProjects = filter === "all" || filter === "Game" || filter === "Code";
   const showRenders = filter === "all" || filter === "3D Art";
   const showVideos = filter === "all" || filter === "Videos";
 
-  box.hidden = !showProjects;
-  empty.hidden = true;
-  renderBlock.hidden = !showRenders;
+  if (box) box.hidden = !showProjects;
+  if (empty) empty.hidden = true;
+  if (renderBlock) renderBlock.hidden = !showRenders;
   if (videoBlock) videoBlock.hidden = !showVideos;
 
-  if (!showProjects) return;
+  if (!showProjects || !box) return;
 
   const data = items.filter((p) =>
     p.published !== false &&
@@ -55,11 +57,12 @@ function render() {
   );
 
   if (!data.length) {
-    empty.hidden = filter !== "Code" && filter !== "Other";
-    box.innerHTML = sampleCards();
+    if (empty) empty.hidden = filter !== "Code";
+    box.innerHTML = "";
     return;
   }
 
+  if (empty) empty.hidden = true;
   box.innerHTML = data.map((p) => {
     const image = p.image
       ? `<img class="live-img" src="${esc(p.image)}" alt="${esc(p.title || "JAVAD project")}" loading="lazy">`

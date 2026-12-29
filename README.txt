@@ -73,3 +73,4 @@ JAVAD PORTFOLIO — GITHUB PAGES EDITION
 - رندرهای سه‌بعدی: فقط گالری عکس‌های assets/3d-renders نمایش داده می‌شود.
 - ویدئوها: فقط گالری ویدئوهای assets/videos نمایش داده می‌شود.
 - کدنویسی و سایر: فقط پروژه‌های همان دسته نمایش داده می‌شوند.
+Portfolio filters: All, Games, 3D Renders, Videos, and Code. The Other filter has been removed. Each category displays only its matching section; All displays every section.
