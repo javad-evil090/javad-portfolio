@@ -271,13 +271,39 @@ async function loadPortfolioVideos() {
       const viewPath = `/video/${slugify(file.name)}`;
       return `<article class="video-card" data-video-view="${esc(viewPath)}">
         <button class="video-open" type="button" data-video-index="${index}" aria-label="پخش ${safeName}">
-          <span class="video-thumb"><span class="video-play">▶</span><span class="video-format">${esc(file.name.split(".").pop().toUpperCase())}</span></span>
+          <span class="video-thumb">
+            <video class="video-preview" src="${esc(file.download_url)}" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span class="video-play">▶</span><span class="video-format">${esc(file.name.split(".").pop().toUpperCase())}</span>
+          </span>
         </button>
         <div class="video-meta"><span class="video-name">${safeName}</span>
           <span class="video-description">ویدئوی نمونه‌کار JAVAD؛ شامل نمایش بخشی از پروژه و فرایند خلاقانه آن.</span>
           <span class="live-stat video-view-stat" data-view-path="${esc(viewPath)}"><span class="eye-icon" aria-hidden="true">◉</span><span class="stat-number">—</span><span class="stat-label">بازدید ویدئو</span></span>
         </div></article>`;
     }).join("");
+    // Play muted live previews only while their cards are near the viewport.
+    // This gives visitors a real glimpse of each video without loading every file at once.
+    const previewVideos = videoGallery.querySelectorAll(".video-preview");
+    if ("IntersectionObserver" in window) {
+      const previewObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const preview = entry.target;
+          if (entry.isIntersecting) {
+            const playPromise = preview.play();
+            if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
+          } else {
+            preview.pause();
+          }
+        });
+      }, { rootMargin: "180px 0px", threshold: 0.12 });
+      previewVideos.forEach((preview) => previewObserver.observe(preview));
+    } else {
+      previewVideos.forEach((preview) => {
+        const playPromise = preview.play();
+        if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
+      });
+    }
+
     videoGallery.querySelectorAll(".video-open").forEach((button, index) => button.addEventListener("click", () => {
       const card = button.closest(".video-card");
       const path = card?.dataset.videoView;

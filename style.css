@@ -37,10 +37,11 @@ html[dir=rtl] body{font-family:"Vazirmatn",sans-serif}html[dir=rtl] h1,html[dir=
 .video-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .video-card{display:block;min-width:0;padding:0;text-align:left;color:#fff;background:#111317;border:1px solid #ffffff1b;border-radius:4px;overflow:hidden}
 .video-thumb{height:190px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#49201f,#17191e 55%,#0b0c0f);overflow:hidden}
-.video-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 55%)}
-.video-play{width:58px;height:58px;border:1px solid #ffffff9c;border-radius:50%;display:grid;place-items:center;padding-left:4px;background:#e83d3530;color:white;font-size:20px;box-shadow:0 0 35px #e83d3540;transition:.25s}
+.video-preview{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;z-index:0;background:#101115}
+.video-thumb:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,#00000012,transparent 55%)}
+.video-play{position:relative;z-index:2;width:58px;height:58px;border:1px solid #ffffff9c;border-radius:50%;display:grid;place-items:center;padding-left:4px;background:#e83d3560;color:white;font-size:20px;box-shadow:0 0 35px #e83d3540;transition:.25s}
 .video-card:hover .video-play{transform:scale(1.12);background:#e83d35}
-.video-format{position:absolute;top:12px;left:12px;color:#ddd;font:700 9px "Space Grotesk";letter-spacing:1px}
+.video-format{position:absolute;z-index:2;top:12px;left:12px;color:#ddd;font:700 9px "Space Grotesk";letter-spacing:1px}
 .video-name{display:block;padding:13px 14px;font-size:11px;overflow-wrap:anywhere}
 .video-lightbox{position:fixed;inset:0;z-index:1001;background:#050608f5;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:60px 20px 25px}
 .video-lightbox[hidden]{display:none}
