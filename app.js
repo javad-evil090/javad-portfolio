@@ -272,7 +272,7 @@ async function loadPortfolioVideos() {
       return `<article class="video-card" data-video-view="${esc(viewPath)}">
         <button class="video-open" type="button" data-video-index="${index}" aria-label="پخش ${safeName}">
           <span class="video-thumb">
-            <video class="video-preview" src="${esc(file.download_url)}" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video>
+            <video class="video-preview" src="${esc(file.download_url)}" muted playsinline preload="metadata" aria-hidden="true"></video>
             <span class="video-play">▶</span><span class="video-format">${esc(file.name.split(".").pop().toUpperCase())}</span>
           </span>
         </button>
@@ -281,28 +281,28 @@ async function loadPortfolioVideos() {
           <span class="live-stat video-view-stat" data-view-path="${esc(viewPath)}"><span class="eye-icon" aria-hidden="true">◉</span><span class="stat-number">—</span><span class="stat-label">بازدید ویدئو</span></span>
         </div></article>`;
     }).join("");
-    // Play muted live previews only while their cards are near the viewport.
-    // This gives visitors a real glimpse of each video without loading every file at once.
+    // Keep every gallery video stopped. Seek to a representative frame so visitors
+    // can see what each video contains; playback happens only in the large lightbox.
+    // This also applies automatically to every new MP4/WebM/OGV uploaded to assets/videos.
     const previewVideos = videoGallery.querySelectorAll(".video-preview");
-    if ("IntersectionObserver" in window) {
-      const previewObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const preview = entry.target;
-          if (entry.isIntersecting) {
-            const playPromise = preview.play();
-            if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
-          } else {
-            preview.pause();
-          }
-        });
-      }, { rootMargin: "180px 0px", threshold: 0.12 });
-      previewVideos.forEach((preview) => previewObserver.observe(preview));
-    } else {
-      previewVideos.forEach((preview) => {
-        const playPromise = preview.play();
-        if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
-      });
-    }
+    previewVideos.forEach((preview) => {
+      const showStillFrame = () => {
+        if (preview.dataset.previewFrameReady === "true") return;
+        preview.dataset.previewFrameReady = "true";
+        if (Number.isFinite(preview.duration) && preview.duration > 0) {
+          try { preview.currentTime = Math.min(1, preview.duration * 0.12); }
+          catch (_) { preview.pause(); }
+        } else {
+          preview.pause();
+        }
+      };
+      preview.addEventListener("loadedmetadata", showStillFrame, { once: true });
+      preview.addEventListener("seeked", () => preview.pause());
+      preview.addEventListener("loadeddata", () => {
+        if (preview.currentTime === 0) preview.pause();
+      }, { once: true });
+      if (preview.readyState >= 1) showStillFrame();
+    });
 
     videoGallery.querySelectorAll(".video-open").forEach((button, index) => button.addEventListener("click", () => {
       const card = button.closest(".video-card");

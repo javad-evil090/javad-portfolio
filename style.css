@@ -37,7 +37,7 @@ html[dir=rtl] body{font-family:"Vazirmatn",sans-serif}html[dir=rtl] h1,html[dir=
 .video-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .video-card{display:block;min-width:0;padding:0;text-align:left;color:#fff;background:#111317;border:1px solid #ffffff1b;border-radius:4px;overflow:hidden}
 .video-thumb{height:190px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#49201f,#17191e 55%,#0b0c0f);overflow:hidden}
-.video-preview{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;z-index:0;background:#101115}
+.video-preview{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;z-index:0;background:#101115;pointer-events:none}
 .video-thumb:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,#00000012,transparent 55%)}
 .video-play{position:relative;z-index:2;width:58px;height:58px;border:1px solid #ffffff9c;border-radius:50%;display:grid;place-items:center;padding-left:4px;background:#e83d3560;color:white;font-size:20px;box-shadow:0 0 35px #e83d3540;transition:.25s}
 .video-card:hover .video-play{transform:scale(1.12);background:#e83d35}
