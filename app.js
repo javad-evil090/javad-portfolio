@@ -303,10 +303,15 @@ loadPortfolioVideos();
 const renderViewStat = document.querySelector(".section-view-stat");
 if (renderViewStat) observeViewCounter(renderViewStat, "/3d-renders", true);
 
-// Public total counter in the footer. GoatCounter caches public counter responses for up to four hours.
+// One aggregate counter for the entire video section (not one counter per video file).
+const videoSectionViewStat = document.querySelector(".video-section-view-stat");
+if (videoSectionViewStat) observeViewCounter(videoSectionViewStat, "/videos", true);
+
+// Public total counter in the footer: GoatCounter's special TOTAL path includes all site pages.
+// Public counter responses may be cached by GoatCounter for up to four hours.
 const totalViewStat = document.querySelector("[data-total-views]");
 if (totalViewStat && goatCounterReady) {
-  fetchViewCount("/").then((count) => {
+  fetchViewCount("TOTAL").then((count) => {
     const number = totalViewStat.querySelector(".stat-number");
     if (count !== null && number) number.textContent = count;
   });
