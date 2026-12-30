@@ -54,3 +54,23 @@ html[dir=rtl] body{font-family:"Vazirmatn",sans-serif}html[dir=rtl] h1,html[dir=
 .filters{row-gap:9px}
 .filters button{transition:background .2s,border-color .2s,color .2s,transform .2s}
 .filters button:focus-visible{outline:2px solid #ef4038;outline-offset:3px}
+
+
+/* Live statistics — additive only; preserves the existing portfolio layout */
+.live-stat{display:inline-flex;align-items:center;gap:8px;color:#a9abb2;font-size:11px;letter-spacing:.2px}
+.live-stat[hidden]{display:none!important}
+.eye-icon{color:var(--red);font-size:16px;line-height:1}
+.stat-number{color:#fff;font:700 13px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.stat-label{color:#92949c}
+.section-view-stat{margin:-8px 0 24px auto;display:flex;width:max-content}
+.project-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff12}
+.project-stats .live-stat{font-size:11px}
+.download-count{display:inline-flex;align-items:center;gap:5px;color:#aeb2b9;font-size:10px;margin-inline-start:8px;white-space:nowrap}
+.download-count .download-count-number{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.video-meta{display:flex;flex-direction:column;gap:7px;padding:0 14px 14px}
+.video-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#92949c;font-size:10px;line-height:1.9;min-height:3.8em}
+.video-meta .live-stat{font-size:10px}
+.site-total-views{padding:7px 10px;border:1px solid #ffffff18;border-radius:3px}
+@media(max-width:760px){.section-view-stat{margin:0 0 20px auto}.project-stats{gap:9px}.video-meta{padding:0 10px 12px}.site-total-views{order:3}}
+
+.video-open{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:inherit;cursor:pointer}.video-meta .video-name{padding:0}
