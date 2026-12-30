@@ -5,13 +5,18 @@
       "title": "Gloombox",
       "titleFa": "گلوم‌باکس",
       "category": "Game",
-      "version": "Demo",
+      "version": "v1.0.0",
       "tags": "PC / DEMO",
       "desc": "Explore the world of Gloombox.",
       "descFa": "نسخه دمو بازی Gloombox.",
       "image": "GloomBox_ Foggy City Sentinel.png",
       "published": true,
-      "downloads": []
+      "downloads": [
+        {
+          "label": "دانلود نسخه ویندوز",
+          "url": "https://github.com/javad-evil090/javad-portfolio/releases/download/v1.0.0/GloomBox.game.javad.for.windows.zip"
+        }
+      ]
     }
   ]
 }
